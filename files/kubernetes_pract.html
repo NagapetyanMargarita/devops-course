@@ -1,0 +1,44 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>	Раздел 2 - Практика - DevOps-инженерия</title>
+  <link rel="stylesheet" type="text/css" href="../style/style.css">
+</head>
+
+<body lang="ru">
+
+      <main class="container">
+        <section class="section-topic">
+        <h1>Тема 2 – Практические задания</h1>
+            <h2>2.2.6 Перечень упражнений для самостоятельной работы</h2>
+            <ol>
+                <li>Создать Deployment для простого веб-приложения (например, nginx) и проверить его работу.</li>
+                <li>Настроить Service типа NodePort для доступа к приложению извне кластера.</li>
+                <li>
+                    Создать под c 2-я контейнерами:  nginx и  tomcat. Через describe посмотреть характеристики подов и перенаправить порты, чтобы проверить, что все работает.
+                    <h3>Решение:</h3>
+                    <p>Создадим манифест пода под названием pod2.yaml и применим его, используя команду <code>kubectl aplly -f</code>. После, с помощью  <code>kubectl get po</code> проверим, что все создалось корректно.</p>
+                    <img src="images/pract1.png" alt="Решение 1" style="max-width:30%; height:auto;" class="center-image">
+                    <p>С помощью команды <code>kubectl describe pod</code> выведем характеристики подов. Для перенаправления портов используется команда <code>kubectl port-forward</code></p>
+                    <img src="images/pract2.png" alt="Решение 2" style="max-width:50%; height:auto;" class="center-image">
+                    <img src="images/pract3.png" alt="Решение 3" style="max-width:50%; height:auto;" class="center-image">
+                    <p>Для проверки работоспособности заходим в браузер и вводим localhost:5555</p>
+                    <img src="images/pract4.png" alt="Решение 4" style="max-width:40%; height:auto;" class="center-image">
+                </li>
+            </ol>
+        </section>
+
+        <p style="margin-top: 30px;">
+            <a href="../index.html">← Назад к курсу</a>
+        </p>
+    </main>
+
+
+<footer>
+    <p>© 2025 | DevOps-инженерия - Нагапетян Маргариты Рустамовны</p>
+</footer>
+
+</body>
+</html>

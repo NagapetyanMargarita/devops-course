@@ -1,0 +1,190 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title> Раздел 3 - Теория - DevOps-инженерия</title>
+  <link rel="stylesheet" type="text/css" href="../style/style.css">
+</head>
+
+<body lang="ru">
+
+<main>
+<section class="section-topic">
+<h1>Тема 3: Helm chart</h1>
+
+<h4>2.3.1. Основные понятия</h3>
+
+<p>Helm - это инструмент развертывания Kubernetes для автоматизации создания, упаковки, настройки и развертывания приложений и служб в кластерах Kubernetes. [12]</p>
+<p>Если бы Kubernetes был операционной системой, то Helm был бы менеджером пакетов. Ubuntu использует apt, CentOS использует yum, а Kubernetes использует helm.</p>
+<p>Helm развертывает пакетные приложения в Kubernetes и структурирует их в чарты (Helm Charts). Чарты содержат все предустановленные ресурсы приложения вместе со всеми версиями, которые помещены в один легко управляемый пакет.</p>
+<p>Объектами Kubernetes сложно управлять. Благодаря полезным инструментам освоение Kubernetes становится плавным и удобным. Helm автоматизирует обслуживание YAML-файлов для объектов Kubernetes, упаковывая информацию в чарты и анонсируя их в кластере Kubernetes.</p>
+<p>Helm отслеживает историю версий для каждой установки и изменения чарта. Откат к предыдущей версии или обновление до более новой выполняется понятными командами. [12]</p>
+<p>Доступные команды:</p>
+<ul>
+    <li>Completion — создает сценарий автозаполнения для указанной оболочки.</li>
+    <li>Create — создает новый чарт с заданным именем.</li>
+    <li>Dependency — управление зависимостями чарта.</li>
+    <li>Env — информация о клиентской среде Helm.</li>
+    <li>Get — загрузка расширенной информации об именованном релизе.</li>
+    <li>Help — помощь по любой команде.</li>
+    <li>History — получить историю релизов.</li>
+    <li>Install — установить чарт.</li>
+    <li>Lint — проверить чарт на возможные проблемы.</li>
+    <li>List — список релизов.</li>
+    <li>Package — упаковать каталог чарта в архив чарта.</li>
+    <li>Plugin — установить, внести в список или удалить плагины Helm.</li>
+    <li>Pull — загрузить чарт из репозитория или (опционально) распаковать его в локальный каталог.</li>
+    <li>Repo — установка, внесение в список, удаление, обновление и индексация репозиториев чартов.</li>
+    <li>Rollback — откат релиза к предыдущей версии.</li>
+    <li>Search — поиск в чарте по ключевым словам.</li>
+    <li>Show — показать информацию о чарте.</li>
+    <li>Status — отображение статуса названного релиза.</li>
+    <li>Template — локальное отображение шаблонов.</li>
+    <li>Test — запустить тесты релиза.</li>
+    <li>Uninstall — деинсталлировать релиз.</li>
+    <li>Upgrade — обновить релиз.</li>
+    <li>Verify — проверить, что чарт по указанному пути подписан и действителен.</li>
+    <li>Version — распечатать информацию о версии клиента.</li>
+</ul>
+
+<h4>2.3.2. Структура Helm Charts</h4>
+<p>Чарты Helm (Helm Charts) — это пакеты Helm, состоящие из файлов и шаблонов YAML, которые преобразуются в файлы манифеста Kubernetes. Чарты могут повторно использоваться кем угодно и в любой среде, что уменьшает сложность и количество дубликатов. Папки имеют следующую структуру:</p>
+<img src="images/ar-helm.png" alt=" Структура Helm Chart [12]" style="max-width:50%; height:auto;" class="center-image">
+<p>Три основные концепции чартов Helm:</p>
+<ul>
+    <li>Чарт — предварительно настроенный шаблон ресурсов Kubernetes.</li>
+    <li>Релиз — чарт, развернутый с помощью Helm в кластере Kubernetes.</li>
+    <li>Репозиторий — общедоступные чарты.</li>
+</ul>
+<p>Рабочий процесс заключается в поиске чартов через репозитории и создании релизов путем установки чартов в кластеры Kubernetes.</p>
+<p>Файлы и каталоги чарта Helm имеют определенную функцию:</p>
+<img src="images/ar-helm2.png" alt=" Структура Helm Chart [12]" style="max-width:50%; height:auto;" class="center-image">
+<p>Один из главных файлов чарта — файл свойств values.yaml. Он предоставляет перечень настроек с их дефолтными значениями. При использовании чарта пользователь может переопределить нужные ему настройки.</p>
+<p>Свойства могут быть разбиты произвольным образом на логические группы, что упрощает восприятие системы. Некоторые свойства могут не иметь дефолтного значения, другие же подразумевать значения только из ограниченного множества (№ gateway.service.type).</p>
+<pre><code>
+backend:
+  deployment:
+    name:
+    replicas: 2
+  container:
+    name:
+    resources: {}
+  service:
+    name:
+    port: 8080
+  image:
+    name: anshelen/microservices-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+gateway:
+  deployment:
+    name:
+    replicas: 2
+  container:
+    name:
+    resources: {}
+  service:
+    name:
+    port: 80
+#   Can be one of ClusterIP, NodePort or LoadBalancer
+    type: LoadBalancer
+  image:
+    name: anshelen/microservices-gateway
+    tag: latest
+    pullPolicy: IfNotPresent
+  hpa:
+    enabled: false
+    name:
+    minReplicas: 1
+    maxReplicas: 3
+    targetCPUUtilizationPercentage: 50
+secrets:
+  secret: default-secret
+  name:
+</code></pre>
+<p>Шаблонизатор Helm при каждой установке или обновлении приложения заполняет шаблоны на основании предоставленных свойств, а затем пытается применить получившиеся файлы к кластеру Kubernetes.</p>
+<p>Наиболее частая потребность при написании шаблона — просто подставить значение свойства в шаблон. В Helm существует ряд дефолтно доступных объектов, предоставляющих данные о кластере (Release), свойствах (Values) или же самого чарта (Chart). Таким образом, чтобы подставить значение из свойства secrets.secret используется запись {{ .Values.secrets.secret }}.</p>
+<p>Также существует ряд функций, позволяющих организовывать из них "конвейер" ("pipeline") — когда выходные данные одной функции становятся входными для другой. Например, мы можем заключить в кавычки версию нашего приложения: {{ .Chart.AppVersion | quote }}. Более сложные примеры использования функций мы увидим далее.</p>
+<p>Как уже было сказано ранее, некоторые фрагменты конфигурации удобно вынести в отдельные файлы для переиспользования. Чтобы определить фрагмент используется функция define:</p>
+<pre><code>
+{{- define "msvc-chart.someFragment" -}}
+...
+{{- end -}}
+   
+</code></pre>
+<p>Далее мы можем многократно включать этот фрагмент в шаблон функцией include:</p>
+<pre><code>
+{{ include "msvc-chart.someFragment" . }}
+</code></pre>
+
+<p>Конструкция {{- отличается от {{ тем, что в первом случае предшествующие месту вставки пробелы будут удалены. Часто для проставления корректных отступов лучше их прописывать вручную. Например, фрагмент {{- include "msvc-chart.someFragment" . | nindent 4 }} будет иметь отступ ровно 4 пробела. Более подробную информацию можно получить из источника [13].</p>
+<p>Пример использования шаблонов:</p>
+<pre><code>
+apiVersion: v1
+kind: Secret
+metadata:
+  name: {{ include "msvc-chart.secrets.defaultName" . }}
+  labels:
+    {{- include "msvc-chart.labels" . | nindent 4 }}
+type: Opaque
+stringData:
+  secret: {{ .Values.secrets.secret }}    
+</code></pre>
+<p>Chart.yaml cодержит служебную информацию о чарте. Основные поля –  version и appVersion. version –  версия чарта, следовательно это поле должно меняться при каждой его модификации. appVersion — версия приложения внутри чарта. Поле type может принимать значения 'application' и 'library' –  для самостоятельных и вспомогательных чартов соответственно.</p>
+<p>Пример:</p>
+<pre><code>
+apiVersion: v2
+name: msvc-chart
+version: 1.0.0
+description: Microservices project
+type: application
+sources:
+  - https://github.com/Anshelen/microservices-backend
+  - https://github.com/Anshelen/microservices-gateway
+  - https://github.com/Anshelen/microservices-deploy
+maintainers:
+  - name: Anton Shelenkov
+    email: anshelen@yandex.ru
+    url: https://shelenkov.herokuapp.com
+appVersion: 1.0.0    
+</code></pre>
+<p>Более подробную инфорацию об остальных объектах вы можете найти в источнике <a href="https://wiki.merionet.ru/articles/chto-takoe-helm-i-helm-charts" target="_blank">[12]</a>.</p>
+<ul>
+    <li>helm upgrade <name> <chart-folder> - обновление чарта</li>
+    <li>helm install <name> <chart-folder> - установка чарта</li>
+    <li>helm upgrade <name> <chart-folder> --set key=value --reuse-values - обновление чарта с передачей изменения  ключа key (--reuse-values позволяет оставить остальные данные без перезаписи)</li>
+    <li>helm list — выведет все установленные Helm'ом приложения.</li>
+    <li>helm status <name> — информация о состоянии конкретной инсталляции.</li>
+    <li>helm history <name> — история изменений инсталляции. При каждом изменении параметров или модификации самого чарта создается новая ревизия. В случае чего всегда существует возможность откатиться до определенной ревизии.</li>
+    <li>helm get values <name> — текущие переопределенные свойства инсталляции. Задав параметр --revision n, можно посмотреть эти свойства для n-ной ревизии.</li>
+    <li>helm show values <chart-folder> — выведет все доступные опции для чарта. По факту напечатает файл values.yaml.</li>
+    <li>helm get manifest <name> — отобразит созданные Helm'ом объекты для определенной инсталляции.</li>
+    <li>helm rollback <name> <revision-num> — откатиться до определенной ревизии.</li>
+    <li>helm uninstall <name> — удалить инсталляцию.</li>
+</ul>
+
+<dev class="konrt_vopr">
+<h3>2.3.3 Контрольные вопросы к разделу</h3>
+<ol>
+    <li>	Что такое Helm и какие задачи он решает?</li>
+    <li>	Из каких основных файлов и каталогов состоит Helm chart?</li>
+    <li>	Как используется файл values.yaml?</li>
+    <li>	Чем отличается команда helm install от helm upgrade?</li>
+    <li>	Что такое релиз в контексте Helm?</li>
+    <li>	Как можно переопределять параметры при установке chart?</li>
+    <li>	Для чего применяются шаблоны (templates) в Helm chart?</li>
+</ol>
+</dev>
+</section>
+        <p style="margin-top: 30px;">
+            <a href="../index.html">← Назад к курсу</a>
+        </p>
+</main>
+
+<footer>
+    <p>© 2025 | DevOps-инженерия - Нагапетян Маргариты Рустамовны</p>
+</footer>
+
+</body>
+</html>

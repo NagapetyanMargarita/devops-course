@@ -1,0 +1,58 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>	Раздел 1 - Практика - DevOps-инженерия</title>
+  <link rel="stylesheet" type="text/css" href="../style/style.css">
+</head>
+
+<body lang="ru">
+
+      <main class="container">
+        <section class="section-topic">
+        <h1>Тема 1 – Практические задания</h1>
+            <h2>2.1.5 Перечень упражнений для самостоятельной работы</h2>
+            <ol>
+                <li>Сравнить системные требования для запуска виртуальной машины (например, VirtualBox) и контейнера (например, Docker), описать различия.</li>
+                <li>
+                    Установить Docker и запустить тестовый контейнер с кодом на Python, выводящим hello-world, зафиксировать результат работы.
+                    <h3>Решение:</h3>
+                    <p>Создадим файл <code>hello.py</code> (командой <code>nano hello.py</code>) со следующим кодом:</p>
+                    <pre><code>print("Hello, Docker!")</code></pre>
+
+                    <p>Создадим <code>Dockerfile</code>, упаковывающий код из <code>hello.py</code>. Первая строчка создаёт базовый образ Python. 
+                       <code>WORKDIR</code> создаёт папку <code>hello</code>, в которую всё будет записываться. 
+                       <code>COPY</code> копирует код в текущую директорию, а <code>CMD</code> запускает скрипт:</p>
+
+                    <pre><code>FROM python:3.9-slim
+WORKDIR /hello
+COPY hello.py .
+CMD ["python", "hello.py"]</code></pre>
+
+                    <p>Собираем образ:</p>
+                    <pre><code>docker build -t my-hello .</code></pre>
+
+                    <p>Проверяем наличие образа и запускаем:</p>
+                    <pre><code>docker images
+docker run my-hello</code></pre>
+
+                    <p>В результате на экране появится сообщение <b>Hello, Docker!</b>.</p>
+                </li>
+
+                <li>Создать Dockerfile для собственного простого веб-приложения (например, на Python с Flask или Node.js) и собрать образ.</li>
+            </ol>
+        </section>
+
+        <p style="margin-top: 30px;">
+            <a href="../index.html">← Назад к курсу</a>
+        </p>
+    </main>
+
+
+<footer>
+    <p>© 2025 | DevOps-инженерия - Нагапетян Маргариты Рустамовны</p>
+</footer>
+
+</body>
+</html>

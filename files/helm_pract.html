@@ -1,0 +1,43 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title>	Раздел 3 - Практика - DevOps-инженерия</title>
+  <link rel="stylesheet" type="text/css" href="../style/style.css">
+</head>
+
+<body lang="ru">
+
+      <main class="container">
+        <section class="section-topic">
+        <h1>Тема 3 – Практические задания</h1>
+            <h2>2.3.4 Перечень упражнений для самостоятельной работы</h2>
+            <ol>
+                <li>Установить Helm и добавить официальный репозиторий bitnami</li>
+                <li>
+                    Установить приложение nginx с использованием готового Helm chart.
+                    <h3>Решение:</h3>
+<code><pre>
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo list
+helm repo update
+helm install my-nginx bitnami/nginx
+</code></pre>
+                </li>
+                <li>Создать собственный минимальный Helm chart для простого приложения и изменить параметр через values.yaml.</li>
+            </ol>
+        </section>
+
+        <p style="margin-top: 30px;">
+            <a href="../index.html">← Назад к курсу</a>
+        </p>
+    </main>
+
+
+<footer>
+    <p>© 2025 | DevOps-инженерия - Нагапетян Маргариты Рустамовны</p>
+</footer>
+
+</body>
+</html>

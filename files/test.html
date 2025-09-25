@@ -1,0 +1,240 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <title> Раздел 1 - Теория - DevOps-инженерия</title>
+  <link rel="stylesheet" type="text/css" href="../style/style.css">
+</head>
+
+<body lang="ru">
+
+  <main class="container">
+    <section class="section-topic">    
+        <h1 style="text-align: center;">Контрольная проверка знаний</h1>
+
+        <form id="quizForm">
+            <div class="question">
+                <p>1. В чём главное отличие контейнера от виртуальной машины?</p>
+                <label><input type="radio" name="q1" value="a"> a) Контейнер использует ядро хостовой ОС</label><br>
+                <label><input type="radio" name="q1" value="b"> b) Виртуальная машина не требует гипервизора</label><br>
+                <label><input type="radio" name="q1" value="c"> c) Контейнер требует больше ресурсов, чем ВМ</label>
+            </div>
+
+            <div class="question">
+                <p>2. Какой инструмент не относится к средствам контейнеризации?</p>
+                <label><input type="radio" name="q2" value="a"> a) Docker</label><br>
+                <label><input type="radio" name="q2" value="b"> b) VirtualBox</label><br>
+                <label><input type="radio" name="q2" value="c"> c) Podman</label>
+            </div>
+
+            <div class="question">
+                <p>3. Что из перечисленного является гипервизором (может быть несколько ответов)?</p>
+                <label><input type="checkbox" name="q3" value="a"> a) KVM</label><br>
+                <label><input type="checkbox" name="q3" value="b"> b) VMware ESXi</label><br>
+                <label><input type="checkbox" name="q3" value="c"> c) Kubernetes</label>
+            </div>
+            <div class="question">
+                <p>4. Что описывает Dockerfile?</p>
+                <label><input type="radio" name="q4" value="a"> a) Пошаговую инструкцию по сборке контейнерного образа</label><br>
+                <label><input type="radio" name="q4" value="b"> b) Конфигурацию Kubernetes Deployment</label><br>
+                <label><input type="radio" name="q4" value="c"> c) Скрипт миграции БД</label>
+            </div>
+            <div class="question">
+                <p>5. Какой командой запускается контейнер из образа?</p>
+                <label><input type="radio" name="q5" value="a"> a) docker build</label><br>
+                <label><input type="radio" name="q5" value="b"> b) docker run</label><br>
+                <label><input type="radio" name="q5" value="c"> c) docker exec</label>
+            </div>
+            <div class="question">
+                <p>6. Что такое Pod в Kubernetes (может быть несколько вариантов)?</p>
+                <label><input type="checkbox" name="q6" value="a"> a) Наименьшая единица развертывания в Kubernetes </label><br>
+                <label><input type="checkbox" name="q6" value="b"> b) Виртуальная машина</label><br>
+                <label><input type="checkbox" name="q6" value="c"> c) Группа контейнеров с общими ресурсами</label>
+            </div>
+            <div class="question">
+                <p>7. Какая команда позволяет просмотреть список подов?</p>
+                <label><input type="radio" name="q7" value="a"> a) kubectl get pods</label><br>
+                <label><input type="radio" name="q7" value="b"> b) kubectl describe services</label><br>
+                <label><input type="radio" name="q7" value="c"> c) kubectl get deployments</label>
+            </div>
+            <div class="question">
+                <p>8. Что такое kube-apiserver?</p>
+                <label><input type="radio" name="q8" value="a"> a) Компонент управления кластером, принимающий запросы от пользователей </label><br>
+                <label><input type="radio" name="q8" value="b"> b) Инструмент для мониторинга подов</label><br>
+                <label><input type="radio" name="q8" value="c"> c) Контроллер для управления контейнерами</label>
+            </div>
+            <div class="question">
+                <p>9. Какая сущность обеспечивает доступ к Pod из внешней сети?</p>
+                <label><input type="radio" name="q9" value="a"> a) Deployment</label><br>
+                <label><input type="radio" name="q9" value="b"> b) ConfigMap</label><br>
+                <label><input type="radio" name="q9" value="c"> c) Service</label>
+            </div>
+            <div class="question">
+                <p>10. Какой командой запускается контейнер из образа?</p>
+                <label><input type="radio" name="q10" value="a"> a) docker build</label><br>
+                <label><input type="radio" name="q10" value="b"> b) docker run</label><br>
+                <label><input type="radio" name="q10" value="c"> c) docker exec</label>
+            </div>
+            <div class="question">
+                <p>11. Какой/ие типы контроллера отвечает/ют за поддержание заданного числа реплик?</p>
+                <label><input type="radio" name="q11" value="a"> a)	ReplicaSet</label><br>
+                <label><input type="radio" name="q11" value="b"> b)	Deployment</label><br>
+                <label><input type="radio" name="q11" value="c"> c)	DaemonSet</label>
+            </div>
+            <div class="question">
+                <p>12. Что хранится в ConfigMap?</p>
+                <label><input type="radio" name="q12" value="a"> a)	Конфигурационные данные в формате key-value </label><br>
+                <label><input type="radio" name="q12" value="b"> b)	Секретные ключи</label><br>
+                <label><input type="radio" name="q12" value="c"> c)	Данные контейнерного образа</label>
+            </div>
+            <div class="question">
+                <p>13. Какая команда не используется для применения манифеста?</p>
+                <label><input type="checkbox" name="q13" value="a"> a)	kubectl create -f file.yaml</label><br>
+                <label><input type="checkbox" name="q13" value="b"> b)	kubectl apply -f file.yaml</label><br>
+                <label><input type="checkbox" name="q13" value="c"> c)	kubectl run -f file.yaml</label>
+            </div>
+            <div class="question">
+                <p>14. Что такое Namespace в Kubernetes?</p>
+                <label><input type="radio" name="q14" value="a"> a)	Контейнерный образ</label><br>
+                <label><input type="radio" name="q14" value="b"> b)	Логическое разделение ресурсов в кластере</label><br>
+                <label><input type="radio" name="q14" value="c"> c)	Механизм для обновления приложений</label>
+            </div>
+            <div class="question">
+                <p>15. Что делает команда kubectl describe pod <имя>?</p>
+                <label><input type="radio" name="q15" value="a"> a)	Показывает детальную информацию о поде</label><br>
+                <label><input type="radio" name="q15" value="b"> b)	Удаляет под</label><br>
+                <label><input type="radio" name="q15" value="c"> c)	Перезапускает под</label>
+            </div>
+            <div class="question">
+                <p>16. Что такое Helm?</p>
+                <label><input type="radio" name="q16" value="a"> a)	Пакетный менеджер для Kubernetes</label><br>
+                <label><input type="radio" name="q16" value="b"> b)	Система виртуализации</label><br>
+                <label><input type="radio" name="q16" value="c"> c)	Средство для запуска контейнеров Docker </label>
+            </div>
+            <div class="question">
+                <p>17. Что такое chart в Helm?</p>
+                <label><input type="radio" name="q17" value="a"> a)	Скрипт для сборки образов</label><br>
+                <label><input type="radio" name="q17" value="b"> b)	Библиотека функций Python</label><br>
+                <label><input type="radio" name="q17" value="c"> c)	Набор манифестов Kubernetes, упакованных для удобного использования </label>
+            </div>
+            <div class="question">
+                <p>18. Какая команда устанавливает приложение через Helm?</p>
+                <label><input type="radio" name="q18" value="a"> a)	helm install</label><br>
+                <label><input type="radio" name="q18" value="b"> b)	helm apply</label><br>
+                <label><input type="radio" name="q18" value="c"> c)	helm run </label>
+            </div>
+            <div class="question">
+                <p>19. Что хранится в файле values.yaml?</p>
+                <label><input type="radio" name="q19" value="a"> a)	Список команд kubectl</label><br>
+                <label><input type="radio" name="q19" value="b"> b)	Пользовательские параметры для настройки chart</label><br>
+                <label><input type="radio" name="q19" value="c"> c)	Исходный код приложения</label>
+            </div>
+            <div class="question">
+                <p>20. Какая команда обновляет релиз Helm?</p>
+                <label><input type="radio" name="q20" value="a"> a)	helm update</label><br>
+                <label><input type="radio" name="q20" value="b"> b)	helm upgrade</label><br>
+                <label><input type="radio" name="q20" value="c"> c)	helm refresh</label>
+            </div>
+            <div class="question">
+                <p>21. Можно ли использовать Helm для отката версии приложения?</p>
+                <label><input type="radio" name="q21" value="a"> a)	Да, с помощью helm rollback</label><br>
+                <label><input type="radio" name="q21" value="b"> b)	Нет, только удаление и установка заново</label><br>
+                <label><input type="radio" name="q21" value="c"> c)	Да, с помощью helm revert</label>
+            </div>
+            <div class="question">
+                <p>22. Где не могут храниться готовые Helm charts?</p>
+                <label><input type="radio" name="q22" value="a"> a)	В репозиториях Helm</label><br>
+                <label><input type="radio" name="q22" value="b"> b)	В Docker Hub</label><br>
+                <label><input type="radio" name="q22" value="c"> c)	В локальном файловом кеше</label>
+            </div>
+            <div class="question">
+                <p>23. Что делает команда helm list?</p>
+                <label><input type="radio" name="q23" value="a"> a)	Скачивает новый chart</label><br>
+                <label><input type="radio" name="q23" value="b"> b)	Удаляет приложение</label><br>
+                <label><input type="radio" name="q23" value="c"> c)	Показывает установленные релизы Helm</label>
+            </div>
+            <div class="question">
+                <p>24. Что такое Pod в Kubernetes (может быть несколько вариантов)?</p>
+                <label><input type="checkbox" name="q24" value="a"> a) Автоматизация развертывания приложений  </label><br>
+                <label><input type="checkbox" name="q24" value="b"> b) Упрощение управления версиями</label><br>
+                <label><input type="checkbox" name="q24" value="c"> c) Замена Kubernetes</label>
+            </div>
+            <div class="question">
+                <p>25. Что такое Pod в Kubernetes (может быть несколько вариантов)?</p>
+                <label><input type="checkbox" name="q25" value="a"> a) helm uninstall <имя> </label><br>
+                <label><input type="checkbox" name="q25" value="b"> b) helm delete <имя> </label><br>
+                <label><input type="checkbox" name="q25" value="c"> c) kubectl delete chart <имя></label>
+            </div>
+            <button type="button" onclick="checkAnswers()">Проверить ответы</button>
+        </form>
+
+        <div class="result" id="result"></div>
+
+        <p style="margin-top:30px;"><a href="../index.html">← Назад к курсу</a></p>
+</section>
+    </main>
+<script>
+        function checkAnswers() {
+            const correct = {
+                q1: ['a'],
+                q2: ['b'],
+                q3: ['a','b'],
+                q4: ['a'],
+                q5: ['b'],
+                q6: ['a','c'],
+                q7: ['a'],
+                q8: ['a'],
+                q9: ['c'],
+                q10: ['a'],
+                q11: ['a','b'],
+                q12: ['a'],
+                q13: ['c'],
+                q14: ['b'],
+                q15: ['a'],
+                q16: ['a'],
+                q17: ['c'],
+                q18: ['a'],
+                q19: ['b'],
+                q20: ['b'],
+                q21: ['a'],
+                q22: ['b'],
+                q23: ['c'],
+                q24: ['a','b'],
+                q25: ['a','b']
+            };
+
+            let score = 0;
+
+            for (let q in correct) {
+                let inputs = document.querySelectorAll(`[name="${q}"]`);
+                let selected = Array.from(inputs).filter(i => i.checked).map(i => i.value);
+
+                if (correct[q].length > 1) {
+                    // множественный выбор – по 0.5 балла за правильный ответ
+                    correct[q].forEach(ans => {
+                        if (selected.includes(ans)) score += 0.5;
+                    });
+                } else {
+                    // один правильный ответ
+                    if (selected.length === 1 && selected[0] === correct[q][0]) score++;
+                }
+            }
+
+            let mark;
+            if (score >= 23) mark = "Отлично";
+            else if (score >= 19) mark = "Хорошо";
+            else if (score >= 15) mark = "Удовлетворительно";
+            else mark = "Неудовлетворительно";
+
+            document.getElementById("result").textContent = 
+                `Ваш результат: ${score} баллов. Оценка: ${mark}`;
+        }
+    </script>
+
+<footer>
+    <p>© 2025 | DevOps-инженерия - Нагапетян Маргариты Рустамовны</p>
+</footer>
+
+</body>
+</html>
